@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - Libro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-brand"><div class="brand-icon"><i class="fas fa-book-open"></i></div><h4>Libro</h4></div>
+        <div class="sidebar-menu">
+            <div class="menu-label">Main</div>
+            <a href="dashboard.html" class="menu-item"><i class="fas fa-th-large"></i><span class="menu-text">Dashboard</span></a>
+            <a href="books.html" class="menu-item"><i class="fas fa-book"></i><span class="menu-text">Books</span></a>
+            <a href="members.html" class="menu-item"><i class="fas fa-users"></i><span class="menu-text">Members</span></a>
+            <a href="categories.html" class="menu-item active"><i class="fas fa-tags"></i><span class="menu-text">Categories</span></a>
+            <div class="menu-label">Transactions</div>
+            <a href="issue-return.html" class="menu-item"><i class="fas fa-exchange-alt"></i><span class="menu-text">Issue / Return</span></a>
+            <a href="borrowing-history.html" class="menu-item"><i class="fas fa-history"></i><span class="menu-text">Borrowing History</span></a>
+            <div class="menu-label" id="adminMenuLabel">Administration</div>
+            <a href="users.html" class="menu-item" id="adminMenuItem"><i class="fas fa-user-cog"></i><span class="menu-text">Manage Users</span></a>
+            <a href="profile.html" class="menu-item"><i class="fas fa-cog"></i><span class="menu-text">Settings</span></a>
+        </div>
+        <div class="sidebar-user"><div class="user-avatar" id="sidebarUserAvatar">A</div><div class="user-info"><h6 id="sidebarUserName">Admin</h6><small id="sidebarUserRole">Administrator</small></div></div>
+    </nav>
+
+    <div class="main-content">
+        <header class="top-navbar">
+            <div class="navbar-left">
+                <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Search categories..."></div>
+            </div>
+            <div class="navbar-right">
+                <button class="nav-icon-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+                <button class="nav-icon-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div class="page-header">
+                <div>
+                    <h3>Categories</h3>
+                    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="dashboard.html">Home</a></li><li class="breadcrumb-item active">Categories</li></ol></nav>
+                </div>
+                <div>
+                    <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                        <i class="fas fa-plus"></i> Add Category
+                    </button>
+                </div>
+            </div>
+
+            <div class="row g-4" id="categoriesGrid">
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="content-card" style="cursor:pointer;" onclick="">
+                        <div class="card-body-custom text-center">
+                            <div style="width:70px;height:70px;background:var(--primary-lighter);border-radius:16px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;">
+                                <i class="fas fa-feather-alt" style="font-size:28px;color:var(--primary);"></i>
+                            </div>
+                            <h5 style="font-weight:700;">Fiction</h5>
+                            <p style="color:var(--text-secondary);font-size:13px;">245 books</p>
+                            <div class="d-flex gap-2 justify-content-center mt-3">
+                                <button class="btn-action edit" onclick="event.stopPropagation();editCategory('Fiction')"><i class="fas fa-edit"></i></button>
+                                <button class="btn-action delete" onclick="event.stopPropagation();"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="content-card" style="cursor:pointer;">
+                        <div class="card-body-custom text-center">
+                            <div style="width:70px;height:70px;background:var(--success-light);border-radius:16px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;">
+                                <i class="fas fa-microscope" style="font-size:28px;color:var(--success);"></i>
+                            </div>
+                            <h5 style="font-weight:700;">Science</h5>
+                            <p style="color:var(--text-secondary);font-size:13px;">180 books</p>
+                            <div class="d-flex gap-2 justify-content-center mt-3">
+                                <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                <button class="btn-action delete"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="content-card" style="cursor:pointer;">
+                        <div class="card-body-custom text-center">
+                            <div style="width:70px;height:70px;background:var(--info-light);border-radius:16px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;">
+                                <i class="fas fa-laptop-code" style="font-size:28px;color:var(--info);"></i>
+                            </div>
+                            <h5 style="font-weight:700;">Technology</h5>
+                            <p style="color:var(--text-secondary);font-size:13px;">320 books</p>
+                            <div class="d-flex gap-2 justify-content-center mt-3">
+                                <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                <button class="btn-action delete"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="content-card" style="cursor:pointer;">
+                        <div class="card-body-custom text-center">
+                            <div style="width:70px;height:70px;background:var(--warning-light);border-radius:16px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;">
+                                <i class="fas fa-landmark" style="font-size:28px;color:var(--warning);"></i>
+                            </div>
+                            <h5 style="font-weight:700;">History</h5>
+                            <p style="color:var(--text-secondary);font-size:13px;">145 books</p>
+                            <div class="d-flex gap-2 justify-content-center mt-3">
+                                <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                <button class="btn-action delete"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="content-card" style="cursor:pointer;">
+                        <div class="card-body-custom text-center">
+                            <div style="width:70px;height:70px;background:var(--danger-light);border-radius:16px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;">
+                                <i class="fas fa-heart" style="font-size:28px;color:var(--danger);"></i>
+                            </div>
+                            <h5 style="font-weight:700;">Self-Help</h5>
+                            <p style="color:var(--text-secondary);font-size:13px;">198 books</p>
+                            <div class="d-flex gap-2 justify-content-center mt-3">
+                                <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                <button class="btn-action delete"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="content-card" style="cursor:pointer;">
+                        <div class="card-body-custom text-center">
+                            <div style="width:70px;height:70px;background:#fce7f3;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;">
+                                <i class="fas fa-palette" style="font-size:28px;color:#ec4899;"></i>
+                            </div>
+                            <h5 style="font-weight:700;">Non-Fiction</h5>
+                            <p style="color:var(--text-secondary);font-size:13px;">162 books</p>
+                            <div class="d-flex gap-2 justify-content-center mt-3">
+                                <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                <button class="btn-action delete"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Category Modal -->
+    <div class="modal fade" id="addCategoryModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-tags me-2"></i>Add New Category</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Category Name *</label>
+                            <input type="text" class="form-control" placeholder="e.g. Philosophy">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Icon</label>
+                            <input type="text" class="form-control" placeholder="FontAwesome class e.g. fa-brain">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" rows="3" placeholder="Category description..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal" style="border-radius:8px;font-family:'Poppins';">Cancel</button>
+                    <button type="button" class="btn btn-primary-custom"><i class="fas fa-save"></i> Save Category</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

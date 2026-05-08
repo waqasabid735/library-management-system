@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books - Libro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon"><i class="fas fa-book-open"></i></div>
+            <h4>Libro</h4>
+        </div>
+        <div class="sidebar-menu">
+            <div class="menu-label">Main</div>
+            <a href="dashboard.html" class="menu-item"><i class="fas fa-th-large"></i><span class="menu-text">Dashboard</span></a>
+            <a href="books.html" class="menu-item active"><i class="fas fa-book"></i><span class="menu-text">Books</span><span class="badge-menu">1.2k</span></a>
+            <a href="members.html" class="menu-item"><i class="fas fa-users"></i><span class="menu-text">Members</span></a>
+            <a href="categories.html" class="menu-item"><i class="fas fa-tags"></i><span class="menu-text">Categories</span></a>
+            <div class="menu-label">Transactions</div>
+            <a href="issue-return.html" class="menu-item"><i class="fas fa-exchange-alt"></i><span class="menu-text">Issue / Return</span></a>
+            <a href="borrowing-history.html" class="menu-item"><i class="fas fa-history"></i><span class="menu-text">Borrowing History</span></a>
+            <div class="menu-label" id="adminMenuLabel">Administration</div>
+            <a href="users.html" class="menu-item" id="adminMenuItem"><i class="fas fa-user-cog"></i><span class="menu-text">Manage Users</span></a>
+            <a href="profile.html" class="menu-item"><i class="fas fa-cog"></i><span class="menu-text">Settings</span></a>
+        </div>
+        <div class="sidebar-user">
+            <div class="user-avatar" id="sidebarUserAvatar">A</div>
+            <div class="user-info"><h6 id="sidebarUserName">Admin</h6><small id="sidebarUserRole">Administrator</small></div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="top-navbar">
+            <div class="navbar-left">
+                <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search books..." id="bookSearch" onkeyup="searchBooks()">
+                </div>
+            </div>
+            <div class="navbar-right">
+                <button class="nav-icon-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+                <button class="nav-icon-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div class="page-header">
+                <div>
+                    <h3>Books Management</h3>
+                    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="dashboard.html">Home</a></li><li class="breadcrumb-item active">Books</li></ol></nav>
+                </div>
+                <div>
+                    <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#addBookModal">
+                        <i class="fas fa-plus"></i> Add New Book
+                    </button>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="filter-group">
+                    <button class="filter-btn active" onclick="filterBooks(this,'all')">All Books</button>
+                    <button class="filter-btn" onclick="filterBooks(this,'available')">Available</button>
+                    <button class="filter-btn" onclick="filterBooks(this,'issued')">Issued</button>
+                    <button class="filter-btn" onclick="filterBooks(this,'low')">Low Stock</button>
+                </div>
+                <div class="d-flex gap-2">
+                    <select class="form-select form-select-sm" style="width:auto;border-radius:20px;font-size:13px;padding:6px 16px;" id="categoryFilter" onchange="filterByCategory()">
+                        <option value="">All Categories</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Non-Fiction">Non-Fiction</option>
+                        <option value="Science">Science</option>
+                        <option value="Technology">Technology</option>
+                        <option value="History">History</option>
+                        <option value="Self-Help">Self-Help</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Books Table -->
+            <div class="content-card">
+                <div class="card-body-custom" style="padding:0;">
+                    <div class="table-responsive">
+                        <table class="table-custom" id="booksTable">
+                            <thead>
+                                <tr>
+                                    <th>Book</th>
+                                    <th>ISBN</th>
+                                    <th>Author</th>
+                                    <th>Category</th>
+                                    <th>Total Qty</th>
+                                    <th>Available</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="booksTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination-custom px-4">
+                        <div class="page-info">Showing 1-10 of 1,250 books</div>
+                        <nav>
+                            <ul class="pagination mb-0">
+                                <li class="page-item"><a class="page-link" href="#"><i class="fas fa-chevron-left"></i></a></li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item"><a class="page-link" href="#"><i class="fas fa-chevron-right"></i></a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Book Modal -->
+    <div class="modal fade" id="addBookModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="bookModalTitle"><i class="fas fa-book me-2"></i>Add New Book</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="bookForm">
+                        <input type="hidden" id="bookId">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Book Title *</label>
+                                <input type="text" class="form-control" id="bookTitle" placeholder="Enter book title" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Author *</label>
+                                <input type="text" class="form-control" id="bookAuthor" placeholder="Enter author name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">ISBN *</label>
+                                <input type="text" class="form-control" id="bookISBN" placeholder="e.g. 978-3-16-148410-0" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Category *</label>
+                                <select class="form-select" id="bookCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Fiction">Fiction</option>
+                                    <option value="Non-Fiction">Non-Fiction</option>
+                                    <option value="Science">Science</option>
+                                    <option value="Technology">Technology</option>
+                                    <option value="History">History</option>
+                                    <option value="Self-Help">Self-Help</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Total Quantity *</label>
+                                <input type="number" class="form-control" id="bookQty" placeholder="e.g. 10" min="1" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Available Quantity</label>
+                                <input type="number" class="form-control" id="bookAvail" placeholder="Auto" readonly>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Published Year</label>
+                                <input type="number" class="form-control" id="bookYear" placeholder="e.g. 2023">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control" id="bookDesc" rows="3" placeholder="Brief description of the book..."></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal" style="border-radius:8px;font-family:'Poppins';">Cancel</button>
+                    <button type="button" class="btn btn-primary-custom" onclick="saveBook()">
+                        <i class="fas fa-save"></i> Save Book
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content" style="border-radius:16px;">
+                <div class="modal-body text-center py-4">
+                    <div style="width:60px;height:60px;background:var(--danger-light);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;">
+                        <i class="fas fa-trash" style="font-size:24px;color:var(--danger);"></i>
+                    </div>
+                    <h5 style="font-weight:700;">Delete Book?</h5>
+                    <p style="color:var(--text-secondary);font-size:13px;">This action cannot be undone. The book record will be permanently deleted.</p>
+                    <div class="d-flex gap-2 justify-content-center mt-3">
+                        <button class="btn btn-light" data-bs-dismiss="modal" style="border-radius:8px;font-family:'Poppins';min-width:80px;">Cancel</button>
+                        <button class="btn btn-danger" onclick="confirmDelete()" style="border-radius:8px;font-family:'Poppins';min-width:80px;">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/books.js"></script>
+</body>
+</html>

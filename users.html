@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users - Libro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-brand"><div class="brand-icon"><i class="fas fa-book-open"></i></div><h4>Libro</h4></div>
+        <div class="sidebar-menu">
+            <div class="menu-label">Main</div>
+            <a href="dashboard.html" class="menu-item"><i class="fas fa-th-large"></i><span class="menu-text">Dashboard</span></a>
+            <a href="books.html" class="menu-item"><i class="fas fa-book"></i><span class="menu-text">Books</span></a>
+            <a href="members.html" class="menu-item"><i class="fas fa-users"></i><span class="menu-text">Members</span></a>
+            <a href="categories.html" class="menu-item"><i class="fas fa-tags"></i><span class="menu-text">Categories</span></a>
+            <div class="menu-label">Transactions</div>
+            <a href="issue-return.html" class="menu-item"><i class="fas fa-exchange-alt"></i><span class="menu-text">Issue / Return</span></a>
+            <a href="borrowing-history.html" class="menu-item"><i class="fas fa-history"></i><span class="menu-text">Borrowing History</span></a>
+            <div class="menu-label" id="adminMenuLabel">Administration</div>
+            <a href="users.html" class="menu-item active"><i class="fas fa-user-cog"></i><span class="menu-text">Manage Users</span></a>
+            <a href="profile.html" class="menu-item"><i class="fas fa-cog"></i><span class="menu-text">Settings</span></a>
+        </div>
+        <div class="sidebar-user"><div class="user-avatar" id="sidebarUserAvatar">A</div><div class="user-info"><h6 id="sidebarUserName">Admin</h6><small id="sidebarUserRole">Administrator</small></div></div>
+    </nav>
+
+    <div class="main-content">
+        <header class="top-navbar">
+            <div class="navbar-left">
+                <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Search users..."></div>
+            </div>
+            <div class="navbar-right">
+                <button class="nav-icon-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+                <button class="nav-icon-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div class="page-header">
+                <div>
+                    <h3>User Management</h3>
+                    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="dashboard.html">Home</a></li><li class="breadcrumb-item active">Users</li></ol></nav>
+                </div>
+                <div>

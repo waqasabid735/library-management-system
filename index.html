@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libro - Library Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="login-wrapper">
+        <!-- Floating shapes -->
+        <div style="position:absolute;top:10%;left:5%;width:80px;height:80px;border:2px solid rgba(255,255,255,0.06);border-radius:16px;transform:rotate(45deg);"></div>
+        <div style="position:absolute;bottom:15%;right:8%;width:120px;height:120px;border:2px solid rgba(255,255,255,0.04);border-radius:50%;"></div>
+        <div style="position:absolute;top:40%;left:10%;width:60px;height:60px;background:rgba(255,255,255,0.02);border-radius:12px;"></div>
+
+        <div class="login-card animate-fade-in">
+            <div class="login-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h2>Libro</h2>
+                <p>Library Management System</p>
+            </div>
+
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label>Select Role</label>
+                    <div class="role-selector">
+                        <div class="role-option active" data-role="admin" onclick="selectRole(this)">
+                            <i class="fas fa-user-shield"></i>
+                            <span>Admin</span>
+                        </div>
+                        <div class="role-option" data-role="librarian" onclick="selectRole(this)">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Librarian</span>
+                        </div>
+                        <div class="role-option" data-role="member" onclick="selectRole(this)">
+                            <i class="fas fa-user"></i>
+                            <span>Member</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <div class="input-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" class="form-control" id="loginEmail" placeholder="Enter your email" value="admin@libro.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" value="password">
+                        <i class="fas fa-eye" style="position:absolute;right:14px;left:auto;cursor:pointer;top:50%;transform:translateY(-50%);color:var(--text-light);" onclick="togglePassword()"></i>
+                    </div>
+                </div>
+
+                <div class="remember-forgot">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="rememberMe" checked>
+                        <label class="form-check-label" for="rememberMe">Remember me</label>
+                    </div>
+                    <a href="#">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary-custom w-100">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Sign In
+                </button>
+
+                <div class="text-center mt-3">
+                    <small style="color:var(--text-light);">
+                        Demo: admin@libro.com / librarian@libro.com / member@libro.com
+                    </small>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let selectedRole = 'admin';
+
+        function selectRole(el) {
+            document.querySelectorAll('.role-option').forEach(o => o.classList.remove('active'));
+            el.classList.add('active');
+            selectedRole = el.dataset.role;
+
+            const emails = {
+                admin: 'admin@libro.com',
+                librarian: 'librarian@libro.com',
+                member: 'member@libro.com'
+            };
+            document.getElementById('loginEmail').value = emails[selectedRole];
+        }
+
+        function togglePassword() {
+            const input = document.getElementById('loginPassword');
+            const icon = input.parentElement.querySelector('.fa-eye, .fa-eye-slash');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        $('#loginForm').on('submit', function(e) {
+            e.preventDefault();
+            const email = $('#loginEmail').val();
+            const password = $('#loginPassword').val();
+
+            if (!email || !password) {
+                showToast('Please fill in all fields', 'error');
+                return;
+            }
+
+            // Simulate login
+            localStorage.setItem('libro_user', JSON.stringify({
+                name: selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1) + ' User',
+                email: email,
+                role: selectedRole,
+                avatar: selectedRole.charAt(0).toUpperCase()
+            }));
+
+            showToast('Login successful! Redirecting...', 'success');
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1000);
+        });
+
+        function showToast(message, type = 'info') {
+            const icons = { success: 'fa-check-circle', error: 'fa-times-circle', warning: 'fa-exclamation-triangle', info: 'fa-info-circle' };
+            const toast = $(`<div class="toast-custom ${type}"><i class="fas ${icons[type]} toast-icon"></i><span class="toast-message">${message}</span></div>`);
+            if ($('.toast-container-custom').length === 0) $('body').append('<div class="toast-container-custom"></div>');
+            $('.toast-container-custom').append(toast);
+            setTimeout(() => toast.fadeOut(300, function() { $(this).remove(); }), 3000);
+        }
+    </script>
+</body>
+</html>

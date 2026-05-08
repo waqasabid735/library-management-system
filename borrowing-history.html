@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrowing History - Libro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-brand"><div class="brand-icon"><i class="fas fa-book-open"></i></div><h4>Libro</h4></div>
+        <div class="sidebar-menu">
+            <div class="menu-label">Main</div>
+            <a href="dashboard.html" class="menu-item"><i class="fas fa-th-large"></i><span class="menu-text">Dashboard</span></a>
+            <a href="books.html" class="menu-item"><i class="fas fa-book"></i><span class="menu-text">Books</span></a>
+            <a href="members.html" class="menu-item"><i class="fas fa-users"></i><span class="menu-text">Members</span></a>
+            <a href="categories.html" class="menu-item"><i class="fas fa-tags"></i><span class="menu-text">Categories</span></a>
+            <div class="menu-label">Transactions</div>
+            <a href="issue-return.html" class="menu-item"><i class="fas fa-exchange-alt"></i><span class="menu-text">Issue / Return</span></a>
+            <a href="borrowing-history.html" class="menu-item active"><i class="fas fa-history"></i><span class="menu-text">Borrowing History</span></a>
+            <div class="menu-label" id="adminMenuLabel">Administration</div>
+            <a href="users.html" class="menu-item" id="adminMenuItem"><i class="fas fa-user-cog"></i><span class="menu-text">Manage Users</span></a>
+            <a href="profile.html" class="menu-item"><i class="fas fa-cog"></i><span class="menu-text">Settings</span></a>
+        </div>
+        <div class="sidebar-user"><div class="user-avatar" id="sidebarUserAvatar">A</div><div class="user-info"><h6 id="sidebarUserName">Admin</h6><small id="sidebarUserRole">Administrator</small></div></div>
+    </nav>
+
+    <div class="main-content">
+        <header class="top-navbar">
+            <div class="navbar-left">
+                <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Search history..."></div>
+            </div>
+            <div class="navbar-right">
+                <button class="nav-icon-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+                <button class="nav-icon-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div class="page-header">
+                <div>
+                    <h3>Borrowing History</h3>
+                    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="dashboard.html">Home</a></li><li class="breadcrumb-item active">Borrowing History</li></ol></nav>
+                </div>
+                <div>
+                    <button class="btn btn-primary-custom"><i class="fas fa-download"></i> Export CSV</button>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="toolbar">
+                <div class="filter-group">
+                    <button class="filter-btn active" onclick="filterHistory(this,'all')">All</button>
+                    <button class="filter-btn" onclick="filterHistory(this,'issued')">Issued</button>
+                    <button class="filter-btn" onclick="filterHistory(this,'returned')">Returned</button>
+                    <button class="filter-btn" onclick="filterHistory(this,'overdue')">Overdue</button>
+                </div>
+                <div class="d-flex gap-2">
+                    <input type="date" class="form-control form-control-sm" style="border-radius:20px;font-size:13px;width:160px;" id="filterDateFrom">
+                    <input type="date" class="form-control form-control-sm" style="border-radius:20px;font-size:13px;width:160px;" id="filterDateTo">
+                    <button class="btn btn-sm btn-primary-custom" style="padding:6px 16px;font-size:12px;">Filter</button>
+                </div>
+            </div>
+
+            <!-- History Table -->
+            <div class="content-card">
+                <div class="card-body-custom" style="padding:0;">
+                    <div class="table-responsive">
+                        <table class="table-custom" id="historyTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Book Title</th>
+                                    <th>Member</th>
+                                    <th>Issue Date</th>
+                                    <th>Due Date</th>
+                                    <th>Return Date</th>
+                                    <th>Days Overdue</th>
+                                    <th>Fine</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination-custom px-4">
+                        <div class="page-info">Showing 1-10 of 1,230 records</div>
+                        <nav><ul class="pagination mb-0">
+                            <li class="page-item"><a class="page-link" href="#"><i class="fas fa-chevron-left"></i></a></li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item"><a class="page-link" href="#">...</a></li>
+                            <li class="page-item"><a class="page-link" href="#">123</a></li>
+                            <li class="page-item"><a class="page-link" href="#"><i class="fas fa-chevron-right"></i></a></li>
+                        </ul></nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Populate borrowing history
+        $(document).ready(function() {
+            const transactions = [
+                { id:'TXN-001', book:'The Alchemist', member:'Ali Khan', issue:'2024-12-01', due:'2024-12-15', return:null, status:'overdue' },
+                { id:'TXN-002', book:'Atomic Habits', member:'Sara Ahmed', issue:'2024-12-05', due:'2024-12-19', return:'2024-12-18', status:'returned' },
+                { id:'TXN-003', book:'Clean Code', member:'Usman Khan', issue:'2024-12-08', due:'2024-12-22', return:null, status:'issued' },
+                { id:'TXN-004', book:'Deep Work', member:'Fatima Zahra', issue:'2024-12-10', due:'2024-12-24', return:null, status:'issued' },
+                { id:'TXN-005', book:'Sapiens', member:'Hassan Ali', issue:'2024-11-20', due:'2024-12-04', return:'2024-12-06', status:'overdue' },
+                { id:'TXN-006', book:'1984', member:'Ali Khan', issue:'2024-11-15', due:'2024-11-29', return:'2024-11-28', status:'returned' },
+                { id:'TXN-007', book:'The Great Gatsby', member:'Sara Ahmed', issue:'2024-11-10', due:'2024-11-24', return:'2024-11-24', status:'returned' },
+                { id:'TXN-008', book:'Thinking Fast & Slow', member:'Usman Khan', issue:'2024-11-05', due:'2024-11-19', return:null, status:'overdue' },
+                { id:'TXN-009', book:'Educated', member:'Fatima Zahra', issue:'2024-12-12', due:'2024-12-26', return:null, status:'issued' },
+                { id:'TXN-010', book:'Becoming', member:'Hassan Ali', issue:'2024-12-14', due:'2024-12-28', return:null, status:'issued' },
+            ];
+
+            const colors = ['#7c3aed','#10b981','#3b82f6','#f59e0b','#ef4444','#ec4899','#0ea5e9','#8b5cf6','#f97316','#14b8a6'];
+
+            let html = '';
+            transactions.forEach((t, i) => {
+                const daysOverdue = t.status === 'overdue' ? Math.floor(Math.random()*15)+1 : 0;
+                const fine = daysOverdue > 0 ? 'Rs. ' + (daysOverdue * 50) : '-';
+                html += `<tr>
+                    <td><strong>#${t.id}</strong></td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="book-cover" style="background:linear-gradient(135deg,${colors[i]},${colors[i]}88);">${t.book.charAt(0)}</div>
+                            ${t.book}
+                        </div>
+                    </td>
+                    <td>${t.member}</td>
+                    <td>${t.issue}</td>
+                    <td>${t.due}</td>
+                    <td>${t.return || '<span style="color:var(--text-light);">-</span>'}</td>
+                    <td>${daysOverdue > 0 ? '<span style="color:var(--danger);font-weight:600;">'+daysOverdue+' days</span>' : '<span style="color:var(--text-light);">-</span>'}</td>
+                    <td>${fine !== '-' ? '<span style="color:var(--danger);font-weight:600;">'+fine+'</span>' : fine}</td>
+                    <td><span class="badge-status ${t.status}"><i class="fas fa-circle" style="font-size:6px;"></i> ${t.status.charAt(0).toUpperCase()+t.status.slice(1)}</span></td>
+                </tr>`;
+            });
+            $('#historyTableBody').html(html);
+        });
+
+        function filterHistory(btn, status) {
+            $(btn).siblings().removeClass('active');
+            $(btn).addClass('active');
+            // AJAX filter simulation
+            $('#historyTableBody tr').each(function() {
+                const row = $(this);
+                if (status === 'all') {
+                    row.show();
+                } else {
+                    const badge = row.find('.badge-status');
+                    if (badge.hasClass(status)) {
+                        row.show();
+                    } else {
+                        row.hide();
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
